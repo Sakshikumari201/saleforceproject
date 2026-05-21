@@ -1,0 +1,82 @@
+/* incidentDashboard.css */
+.soc-dashboard {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0f1e;
+    min-height: 100vh;
+    padding: 1.5rem;
+    color: #e0e6f0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #0d2137 0%, #123456 100%);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #1e4d78;
+    box-shadow: 0 4px 20px rgba(0, 100, 255, 0.15);
+}
+
+.header-left { display: flex; align-items: center; gap: 1rem; }
+.header-title { font-size: 1.6rem; font-weight: 700; color: #4fc3f7; margin: 0; }
+.header-subtitle { font-size: 0.85rem; color: #90a4ae; margin: 0; }
+
+.header-right { display: flex; align-items: center; gap: 1rem; }
+.live-badge {
+    color: #00e676;
+    font-size: 0.8rem;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* KPI Grid */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+    background: #0d1b2a;
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid #1e3a5f;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,150,255,0.2); }
+.kpi-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.kpi-value { font-size: 2.2rem; font-weight: 700; color: #4fc3f7; }
+.kpi-label { font-size: 0.78rem; color: #78909c; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.kpi-critical .kpi-value { color: #ef5350; }
+.kpi-escalated .kpi-value { color: #ffa726; }
+.kpi-resolved  .kpi-value { color: #66bb6a; }
+.kpi-avgtime   .kpi-value { color: #ab47bc; }
+
+/* Main Grid */
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 1.5rem;
+    align-items: start;
+}
+.grid-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+/* Error */
+.error-panel {
+    background: #3e0000;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    padding: 1rem;
+    color: #ef9a9a;
+}
+
+@media (max-width: 1100px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .main-grid { grid-template-columns: 1fr; }
+}

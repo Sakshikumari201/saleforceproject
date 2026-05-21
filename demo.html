@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Threat SOC – AI Incident Management</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-deep: #050d1a;
+      --bg-card: #0d1b2a;
+      --bg-panel: #091522;
+      --border: #1a3a5c;
+      --accent: #3b82f6;
+      --accent2: #06b6d4;
+      --text-head: #e2eaf4;
+      --text-body: #94a3b8;
+      --text-dim: #4d6f8a;
+      --sev-low: #22c55e;
+      --sev-med: #f59e0b;
+      --sev-high: #f97316;
+      --sev-crit: #ef4444;
+      --green: #10b981;
+      --purple: #a855f7;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Sidebar ──────────────────────────────── */
+    .layout {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 0;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-icon {
+      font-size: 1.6rem;
+    }
+
+    .logo-text {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-head);
+      line-height: 1.2;
+    }
+
+    .logo-sub {
+      font-size: 0.65rem;
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      flex: 1;
+      padding: 1rem 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1.25rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-body);
+      transition: all 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(59, 130, 246, 0.08);
+      color: var(--text-head);
+    }
+
+    .nav-item.active {
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    .nav-item .nav-icon {
+      font-size: 1.05rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: #ef4444;
+      color: white;
+      border-radius: 10px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+    }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .user-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-head);
+    }
+
+    .user-role {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Main ────────────────────────────────── */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Topbar ──────────────────────────────── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.75rem;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-head);
+    }
+
+    .topbar-left p {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 20px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #10b981;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.25
+      }
+    }
+
+    .btn {
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-body);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* ── Content Wrapper ─────────────────────── */
+    .content {
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ── KPI Cards ────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+
+    .kpi-card.blue::before {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .kpi-card.red::before {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+
+    .kpi-card.amber::before {
+      background: linear-gradient(90deg, #f59e0b, #f97316);
+    }
+
+    .kpi-card.green::before {
+      background: linear-gradient(90deg, var(--green), #22c55e);
+    }
+
+    .kpi-card.purple::before {
+      background: linear-gradient(90deg, var(--purple), #ec4899);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .kpi-icon {
+      font-size: 1.5rem;
+    }
+
+    .kpi-trend {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+    }
+
+    .trend-up {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+    }
+
+    .trend-down {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+
+    .kpi-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-head);
+      line-height: 1;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-sub {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Section Row ─────────────────────────── */
+    .section-row {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .full-row {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    /* ── Card ────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-head);
+    }
+
+    .card-sub {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      margin-top: 1px;
+    }
+
+    /* ── Incident Table ──────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      padding: 0.65rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.15);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-body);
+      border-bottom: 1px solid rgba(26, 58, 92, 0.4);
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: rgba(59, 130, 246, 0.04);
+    }
+
+    tr.crit-row td {
+      background: rgba(239, 68, 68, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .sev-low {
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+    }
+
+    .sev-med {
+      background: rgba(245, 158, 11, 0.15);
+      color: #f59e0b;
+    }
+
+    .sev-high {
+      background: rgba(249, 115, 22, 0.15);
+      color: #f97316;
+    }
+
+    .sev-crit {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+    }
+
+    .sta-new {
+      background: rgba(59, 130, 246, 0.15);
+      color: #3b82f6;
+    }
+
+    .sta-progress {
+      background: rgba(6, 182, 212, 0.15);
+      color: #06b6d4;
+    }
+
+    .sta-esc {
+      background: rgba(249, 115, 22, 0.15);
+      color: #f97316;
+    }
+
+    .sta-resolved {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+    }
+
+    .sta-closed {
+      background: rgba(100, 116, 139, 0.15);
+      color: #64748b;
+    }
+
+    .inc-name {
+      color: var(--text-head) !important;
+      font-weight: 600;
+    }
+
+    .score-val {
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .action-btn {
+      padding: 0.25rem 0.65rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── Right Panel ─────────────────────────── */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ── Alerts Panel ────────────────────────── */
+    .alert-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .alert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid rgba(26, 58, 92, 0.4);
+      transition: background 0.15s;
+    }
+
+    .alert-item:hover {
+      background: rgba(239, 68, 68, 0.04);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      flex-shrink: 0;
+      margin-top: 5px;
+      animation: pulse-ring 1.6s infinite;
+    }
+
+    @keyframes pulse-ring {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, .5)
+      }
+
+      50% {
+        box-shadow: 0 0 0 5px rgba(239, 68, 68, 0)
+      }
+    }
+
+    .alert-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .alert-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-head);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-meta {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .alert-time {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .no-alerts {
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+    }
+
+    /* ── Bar Chart ───────────────────────────── */
+    .chart-body {
+      padding: 1.25rem;
+    }
+
+    .chart-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .tab {
+      padding: 0.3rem 0.75rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-dim);
+      font-size: 0.73rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .tab.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tab:hover:not(.active) {
+      border-color: #2a4a6a;
+      color: var(--text-body);
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .bar-label {
+      width: 80px;
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      background: #0a1929;
+      border-radius: 4px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.7s ease;
+    }
+
+    .bar-num {
+      width: 28px;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .bf-low {
+      background: linear-gradient(90deg, #15803d, #22c55e);
+    }
+
+    .bf-med {
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+    }
+
+    .bf-high {
+      background: linear-gradient(90deg, #c2410c, #f97316);
+    }
+
+    .bf-crit {
+      background: linear-gradient(90deg, #b91c1c, #ef4444);
+    }
+
+    .bf-blue {
+      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+    }
+
+    .bf-cyan {
+      background: linear-gradient(90deg, #0e7490, #06b6d4);
+    }
+
+    .bf-purple {
+      background: linear-gradient(90deg, #7e22ce, #a855f7);
+    }
+
+    /* ── Trend Chart ─────────────────────────── */
+    .trend-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      height: 100px;
+    }
+
+    .trend-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.3rem;
+    }
+
+    .trend-bar-fill {
+      width: 60%;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      transition: height 0.7s ease;
+      min-height: 4px;
+    }
+
+    .trend-val {
+      font-size: 0.68rem;
+      color: #f59e0b;
+      font-weight: 700;
+    }
+
+    .trend-lbl {
+      font-size: 0.62rem;
+      color: var(--text-dim);
+    }
+
+    /* ── AI Predict Modal ────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 620px;
+      max-width: 95vw;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+      transform: scale(0.95);
+      transition: transform 0.2s;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      background: linear-gradient(135deg, #0d2137, #0a1929);
+      border-bottom: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+    }
+
+    .modal-title {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-head);
+    }
+
+    .close-btn {
+      background: none;
+      border: 1px solid #334155;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      color: var(--text-dim);
+      font-size: 1rem;
+      transition: all 0.15s;
+    }
+
+    .close-btn:hover {
+      background: #ef4444;
+      color: white;
+      border-color: #ef4444;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input,
+    select,
+    textarea {
+      background: #0a1929;
+      border: 1px solid var(--border);
+      color: var(--text-head);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    select option {
+      background: #0d1b2a;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .ai-btn {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+    }
+
+    .ai-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+    }
+
+    .ai-result-box {
+      background: #050d1a;
+      border: 1px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 1rem;
+      animation: fadein 0.3s ease;
+    }
+
+    @keyframes fadein {
+      from {
+        opacity: 0;
+        transform: translateY(6px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .ai-head {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.75rem;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .ai-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .ai-item.full {
+      grid-column: 1/-1;
+    }
+
+    .ai-k {
+      font-size: 0.67rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ai-v {
+      font-size: 0.88rem;
+      color: var(--text-head);
+    }
+
+    .ai-score-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #f59e0b;
+    }
+
+    .ai-rec {
+      font-size: 0.78rem;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Toast ────────────────────────────────── */
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      background: #0d2137;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--text-head);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      animation: slidein 0.25s ease;
+      min-width: 280px;
+    }
+
+    @keyframes slidein {
+      from {
+        transform: translateX(110%)
+      }
+
+      to {
+        transform: translateX(0)
+      }
+    }
+
+    .toast.success {
+      border-left: 3px solid #10b981;
+    }
+
+    .toast.error {
+      border-left: 3px solid #ef4444;
+    }
+
+    .toast-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── Scrollbar ───────────────────────────── */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1a3a5c;
+      border-radius: 10px;
+    }
+
+    /* ── Responsive ──────────────────────────── */
+    @media(max-width:1100px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .section-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:700px) {
+      .sidebar {
+        display: none;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="layout">
+    <!-- ── Sidebar ── -->
+    <nav class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon">🛡</span>
+        <div>
+          <div class="logo-text">CyberSOC</div>
+          <div class="logo-sub">AI Powered</div>
+        </div>
+      </div>
+      <div class="nav">
+        <div class="nav-item active"><span class="nav-icon">📊</span> Dashboard</div>
+        <div class="nav-item"><span class="nav-icon">🗂</span> Incidents <span class="nav-badge">12</span></div>
+        <div class="nav-item"><span class="nav-icon">🔍</span> Threat Logs</div>
+        <div class="nav-item"><span class="nav-icon">📈</span> Analytics</div>
+        <div class="nav-item"><span class="nav-icon">🔔</span> Alerts <span class="nav-badge">3</span></div>
+        <div class="nav-item"><span class="nav-icon">🔗</span> API Integrations</div>
+        <div class="nav-item"><span class="nav-icon">👥</span> Analysts</div>
+        <div class="nav-item"><span class="nav-icon">⚙</span> Settings</div>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">SA</div>
+          <div>
+            <div class="user-name">SOC Admin</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Main Area ── -->
+    <div class="main">
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1>Security Operations Center</h1>
+          <p>AI-Based Cyber Threat Detection &amp; Incident Management</p>
+        </div>
+        <div class="topbar-right">
+          <div class="live-pill">
+            <div class="live-dot"></div>LIVE
+          </div>
+          <button class="btn btn-outline">↺ Refresh</button>
+          <button class="btn btn-primary" onclick="openModal()">+ New Incident</button>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card blue">
+            <div class="kpi-top">
+              <span class="kpi-icon">🔓</span>
+              <span class="kpi-trend trend-up">+3 today</span>
+            </div>
+            <div class="kpi-value" id="cnt-open">24</div>
+            <div class="kpi-label">Open Incidents</div>
+            <div class="kpi-sub">New + In Progress</div>
+          </div>
+          <div class="kpi-card red">
+            <div class="kpi-top">
+              <span class="kpi-icon">🚨</span>
+              <span class="kpi-trend trend-up">+2 today</span>
+            </div>
+            <div class="kpi-value" id="cnt-critical">7</div>
+            <div class="kpi-label">Critical</div>
+            <div class="kpi-sub">Immediate action required</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-top">
+              <span class="kpi-icon">⚠</span>
+              <span class="kpi-trend trend-up">+1</span>
+            </div>
+            <div class="kpi-value" id="cnt-escalated">5</div>
+            <div class="kpi-label">Escalated</div>
+            <div class="kpi-sub">SLA breach detected</div>
+          </div>
+          <div class="kpi-card green">
+            <div class="kpi-top">
+              <span class="kpi-icon">✅</span>
+              <span class="kpi-trend trend-down">+8 today</span>
+            </div>
+            <div class="kpi-value" id="cnt-resolved">138</div>
+            <div class="kpi-label">Resolved</div>
+            <div class="kpi-sub">This month</div>
+          </div>
+          <div class="kpi-card purple">
+            <div class="kpi-top">
+              <span class="kpi-icon">⏱</span>
+              <span class="kpi-trend trend-down">↓ 12%</span>
+            </div>
+            <div class="kpi-value" id="cnt-avg">2.4h</div>
+            <div class="kpi-label">Avg. Resolution</div>
+            <div class="kpi-sub">Mean time to resolve</div>
+          </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="section-row">
+
+          <!-- Incident Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">🗂 Recent Incidents</div>
+                <div class="card-sub">Showing 8 of 24 open incidents</div>
+              </div>
+              <div style="display:flex;gap:.5rem">
+                <select style="font-size:.75rem;padding:.3rem .6rem;border-radius:6px">
+                  <option>All Severities</option>
+                  <option>Critical</option>
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+                <select style="font-size:.75rem;padding:.3rem .6rem;border-radius:6px">
+                  <option>All Statuses</option>
+                  <option>New</option>
+                  <option>In Progress</option>
+                  <option>Escalated</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Incident</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>AI Score</th>
+                    <th>Analyst</th>
+                    <th>Date</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="incident-tbody">
+                </tbody>
+              </table>
+            </div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;border-top:1px solid var(--border);background:rgba(0,0,0,.15)">
+              <span style="font-size:.72rem;color:var(--text-dim)">Page 1 of 3 · 24 records</span>
+              <div style="display:flex;gap:.5rem">
+                <button class="action-btn">◀ Prev</button>
+                <button class="action-btn">Next ▶</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Col -->
+          <div class="right-col">
+
+            <!-- Critical Alerts -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">🔔 Live Critical Alerts</div>
+                  <div class="card-sub">Auto-refresh every 30s</div>
+                </div>
+                <span
+                  style="background:rgba(239,68,68,.15);color:#ef4444;border-radius:20px;padding:.15rem .6rem;font-size:.7rem;font-weight:700">3
+                  ACTIVE</span>
+              </div>
+              <div class="alert-list" id="alert-list"></div>
+              <div
+                style="display:flex;align-items:center;justify-content:flex-end;padding:.5rem 1rem;border-top:1px solid var(--border);background:rgba(0,0,0,.15)">
+                <button class="action-btn">↺ Refresh</button>
+              </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📊 Threat Analytics</div>
+              </div>
+              <div class="chart-body">
+                <div class="chart-tabs">
+                  <button class="tab active" onclick="switchChart('severity',this)">Severity</button>
+                  <button class="tab" onclick="switchChart('type',this)">By Type</button>
+                  <button class="tab" onclick="switchChart('trend',this)">Trend</button>
+                </div>
+                <div id="chart-severity">
+                  <div class="bar-row"><span class="bar-label">Critical</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-crit" style="width:29%"></div>
+                    </div><span class="bar-num">7</span>
+                  </div>
+                  <div class="bar-row"><span class="bar-label">High</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-high" style="width:50%"></div>
+                    </div><span class="bar-num">12</span>
+                  </div>
+                  <div class="bar-row"><span class="bar-label">Medium</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-med" style="width:63%"></div>
+                    </div><span class="bar-num">15</span>
+                  </div>
+                  <div class="bar-row"><span class="bar-label">Low</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-low" style="width:25%"></div>
+                    </div><span class="bar-num">6</span>
+                  </div>
+                </div>
+                <div id="chart-type" style="display:none">
+                  <div class="bar-row"><span class="bar-label">Ransomware</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-crit" style="width:63%"></div>
+                    </div><span class="bar-num">9</span>
+                  </div>
+                  <div class="bar-row"><span class="bar-label">Malware</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-high" style="width:50%"></div>
+                    </div><span class="bar-num">7</span>
+                  </div>
+                  <div class="bar-row"><span class="bar-label">Phishing</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-blue" style="width:43%"></div>
+                    </div><span class="bar-num">6</span>
+                  </div>
+                  <div class="bar-row"><span class="bar-label">DDoS</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-cyan" style="width:29%"></div>
+                    </div><span class="bar-num">4</span>
+                  </div>
+                  <div class="bar-row"><span class="bar-label">Zero-Day</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bf-purple" style="width:14%"></div>
+                    </div><span class="bar-num">2</span>
+                  </div>
+                </div>
+                <div id="chart-trend" style="display:none">
+                  <div class="trend-chart">
+                    <div class="trend-col"><span class="trend-val">15</span>
+                      <div class="trend-bar-fill" style="height:48%"></div><span class="trend-lbl">Dec</span>
+                    </div>
+                    <div class="trend-col"><span class="trend-val">22</span>
+                      <div class="trend-bar-fill" style="height:71%"></div><span class="trend-lbl">Jan</span>
+                    </div>
+                    <div class="trend-col"><span class="trend-val">18</span>
+                      <div class="trend-bar-fill" style="height:58%"></div><span class="trend-lbl">Feb</span>
+                    </div>
+                    <div class="trend-col"><span class="trend-val">31</span>
+                      <div class="trend-bar-fill" style="height:100%"></div><span class="trend-lbl">Mar</span>
+                    </div>
+                    <div class="trend-col"><span class="trend-val">27</span>
+                      <div class="trend-bar-fill" style="height:87%"></div><span class="trend-lbl">Apr</span>
+                    </div>
+                    <div class="trend-col"><span class="trend-val">24</span>
+                      <div class="trend-bar-fill" style="height:77%"></div><span class="trend-lbl">May</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /right-col -->
+        </div><!-- /section-row -->
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /layout -->
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <!-- ── Create Incident Modal ── -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <span style="font-size:1.4rem">🛡</span>
+        <div class="modal-title">Create New Incident</div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row2">
+          <div class="form-group" style="grid-column:1/-1">
+            <label>Incident Name *</label>
+            <input id="f-name" type="text" placeholder="e.g. Ransomware detected on server-01" />
+          </div>
+          <div class="form-group">
+            <label>Incident Type *</label>
+            <select id="f-type">
+              <option value="">Select type…</option>
+              <option>Malware</option>
+              <option>Phishing</option>
+              <option>DDoS</option>
+              <option>Ransomware</option>
+              <option>Insider Threat</option>
+              <option>Data Breach</option>
+              <option>Zero-Day Exploit</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Severity</label>
+            <select id="f-sev">
+              <option value="">Auto-detect (AI)</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+              <option>Critical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Source IP</label>
+            <input id="f-ip" type="text" placeholder="192.168.1.100" />
+          </div>
+          <div class="form-group">
+            <label>Assign Analyst</label>
+            <select id="f-analyst">
+              <option>— Auto Assign —</option>
+              <option>Alice Chen</option>
+              <option>Bob Martinez</option>
+              <option>Carol Singh</option>
+              <option>David Kim</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="f-desc" placeholder="Describe the incident in detail…"></textarea>
+        </div>
+        <button class="ai-btn" onclick="runAI()">🤖 AI Predict Severity &amp; Score</button>
+        <div id="ai-result" style="display:none" class="ai-result-box">
+          <div class="ai-head">🤖 AI Threat Analysis</div>
+          <div class="ai-grid">
+            <div class="ai-item">
+              <span class="ai-k">Threat Score</span>
+              <span class="ai-score-val" id="ai-score">—</span>
+            </div>
+            <div class="ai-item">
+              <span class="ai-k">Predicted Severity</span>
+              <span class="ai-v" id="ai-sev">—</span>
+            </div>
+            <div class="ai-item">
+              <span class="ai-k">Category</span>
+              <span class="ai-v" id="ai-cat">—</span>
+            </div>
+            <div class="ai-item">
+              <span class="ai-k">Malicious IP</span>
+              <span class="ai-v" id="ai-ip">—</span>
+            </div>
+            <div class="ai-item full">
+              <span class="ai-k">Recommendation</span>
+              <span class="ai-rec" id="ai-rec">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="createIncident()">✓ Create Incident</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Data ──────────────────────────────────────────────────────────────────
+
+    const INCIDENTS = [
+      { id: 'INC-001', name: 'Ransomware on DC-01', type: 'Ransomware', sev: 'Critical', sta: 'Escalated', score: 94, analyst: 'Alice Chen', date: '21 May 09:12' },
+      { id: 'INC-002', name: 'Phishing campaign HR dept', type: 'Phishing', sev: 'High', sta: 'In Progress', score: 72, analyst: 'Bob Martinez', date: '21 May 08:55' },
+      { id: 'INC-003', name: 'DDoS attack on API gateway', type: 'DDoS', sev: 'High', sta: 'New', score: 76, analyst: 'Carol Singh', date: '21 May 08:30' },
+      { id: 'INC-004', name: 'Zero-day exploit CVE-2026', type: 'Zero-Day Exploit', sev: 'Critical', sta: 'Escalated', score: 96, analyst: 'David Kim', date: '21 May 07:44' },
+      { id: 'INC-005', name: 'Suspicious login from VPN', type: 'Insider Threat', sev: 'Medium', sta: 'In Progress', score: 58, analyst: 'Alice Chen', date: '21 May 06:20' },
+      { id: 'INC-006', name: 'Malware on workstation-42', type: 'Malware', sev: 'High', sta: 'New', score: 70, analyst: 'Bob Martinez', date: '20 May 23:10' },
+      { id: 'INC-007', name: 'Data exfiltration attempt', type: 'Data Breach', sev: 'Critical', sta: 'New', score: 88, analyst: 'Carol Singh', date: '20 May 21:05' },
+      { id: 'INC-008', name: 'Port scan on DMZ network', type: 'Other', sev: 'Low', sta: 'In Progress', score: 32, analyst: 'David Kim', date: '20 May 19:47' },
+    ];
+
+    const ALERTS = [
+      { name: 'Ransomware on DC-01', type: 'Ransomware', score: 94, ana: 'Alice Chen', time: '9m ago' },
+      { name: 'Zero-day CVE-2026', type: 'Zero-Day Exploit', score: 96, ana: 'David Kim', time: '37m ago' },
+      { name: 'Data exfiltration attempt', type: 'Data Breach', score: 88, ana: 'Carol Singh', time: '2h ago' },
+    ];
+
+    // ── Render Table ──────────────────────────────────────────────────────────
+
+    const sevClass = { Critical: 'sev-crit', High: 'sev-high', Medium: 'sev-med', Low: 'sev-low' };
+    const staClass = { New: 'sta-new', 'In Progress': 'sta-progress', Escalated: 'sta-esc', Resolved: 'sta-resolved', Closed: 'sta-closed' };
+
+    function renderTable() {
+      const tbody = document.getElementById('incident-tbody');
+      tbody.innerHTML = INCIDENTS.map(i => `
+    <tr class="${i.sev === 'Critical' ? 'crit-row' : ''}">
+      <td class="inc-name">${i.name}</td>
+      <td>${i.type}</td>
+      <td><span class="badge ${sevClass[i.sev]}">${i.sev}</span></td>
+      <td><span class="badge ${staClass[i.sta]}">${i.sta}</span></td>
+      <td class="score-val">⚡ ${i.score}</td>
+      <td>${i.analyst}</td>
+      <td>${i.date}</td>
+      <td><button class="action-btn">⋯</button></td>
+    </tr>`).join('');
+    }
+
+    function renderAlerts() {
+      const el = document.getElementById('alert-list');
+      el.innerHTML = ALERTS.map(a => `
+    <div class="alert-item">
+      <div class="pulse-dot"></div>
+      <div class="alert-body">
+        <div class="alert-name">${a.name}</div>
+        <div class="alert-meta">${a.type} · ⚡${a.score} · 👤${a.ana}</div>
+      </div>
+      <div class="alert-time">${a.time}</div>
+    </div>`).join('');
+    }
+
+    // ── Charts ────────────────────────────────────────────────────────────────
+
+    function switchChart(id, btn) {
+      ['severity', 'type', 'trend'].forEach(k => {
+        document.getElementById('chart-' + k).style.display = k === id ? '' : 'none';
+      });
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // ── Modal ─────────────────────────────────────────────────────────────────
+
+    function openModal() { document.getElementById('modal').classList.add('open'); }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.getElementById('ai-result').style.display = 'none';
+      ['f-name', 'f-ip', 'f-desc'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-type').selectedIndex = 0;
+      document.getElementById('f-sev').selectedIndex = 0;
+    }
+
+    // ── AI Scoring Engine ─────────────────────────────────────────────────────
+
+    const BASE_SCORES = { Ransomware: 90, 'Zero-Day Exploit': 95, DDoS: 75, 'Data Breach': 85, Malware: 70, Phishing: 60, 'Insider Threat': 80, Other: 50 };
+    const SEV_MUL = { Critical: 1.0, High: 0.85, Medium: 0.65, Low: 0.40 };
+    const MALICIOUS_PREFIXES = ['192.168.100.', '10.0.0.', '172.16.254.'];
+
+    function isMalicious(ip) { return ip && MALICIOUS_PREFIXES.some(p => ip.startsWith(p)); }
+
+    function calcScore(type, sev, ip) {
+      const base = BASE_SCORES[type] || 50;
+      const mul = SEV_MUL[sev] || 0.65;
+      const bonus = isMalicious(ip) ? 10 : 0;
+      return Math.min(100, Math.round(base * mul + bonus));
+    }
+
+    function predictSev(type, ip) {
+      const s = calcScore(type, 'High', ip);
+      if (s >= 85) return 'Critical';
+      if (s >= 65) return 'High';
+      if (s >= 40) return 'Medium';
+      return 'Low';
+    }
+
+    function getCategory(score) {
+      if (score >= 85) return 'APT (Advanced Persistent Threat)';
+      if (score >= 65) return 'Targeted Attack';
+      if (score >= 40) return 'Opportunistic Attack';
+      return 'Low-Risk Anomaly';
+    }
+
+    function getRec(type, sev) {
+      const base = sev === 'Critical' ? '🚨 IMMEDIATE: Isolate systems, engage IR team, escalate to CISO.'
+        : sev === 'High' ? '⚠ HIGH PRIORITY: Investigate source IP, apply patches, monitor traffic.'
+          : sev === 'Medium' ? 'ℹ MODERATE: Review logs, scan IoCs, update security rules.'
+            : '📋 LOW: Monitor and review at next cycle.';
+      const extra = {
+        Ransomware: ' Backup data immediately. Disconnect from network.',
+        Phishing: ' Notify affected users. Reset credentials.',
+        DDoS: ' Enable rate limiting. Contact upstream provider.',
+        'Insider Threat': ' Revoke access. Preserve audit logs.',
+        'Data Breach': ' Identify exfiltrated data. Notify compliance.',
+        'Zero-Day Exploit': ' Apply virtual patch. Enable IDS signatures.'
+      };
+      return base + (extra[type] || '');
+    }
+
+    function runAI() {
+      const type = document.getElementById('f-type').value;
+      const ip = document.getElementById('f-ip').value;
+      if (!type) { showToast('error', 'Please select an Incident Type first.'); return; }
+
+      const score = calcScore(type, 'High', ip);
+      const sev = predictSev(type, ip);
+      const cat = getCategory(score);
+      const rec = getRec(type, sev);
+      const mal = isMalicious(ip);
+
+      document.getElementById('ai-score').textContent = score + ' / 100';
+      document.getElementById('ai-sev').textContent = sev;
+      document.getElementById('ai-cat').textContent = cat;
+      document.getElementById('ai-ip').textContent = mal ? '⚠ Yes — flagged' : '✓ Not flagged';
+      document.getElementById('ai-rec').textContent = rec;
+      document.getElementById('ai-result').style.display = '';
+
+      // Auto-set severity
+      const sevSel = document.getElementById('f-sev');
+      [...sevSel.options].forEach((o, i) => { if (o.value === sev) sevSel.selectedIndex = i; });
+    }
+
+    // ── Create Incident ───────────────────────────────────────────────────────
+
+    function createIncident() {
+      const name = document.getElementById('f-name').value.trim();
+      const type = document.getElementById('f-type').value;
+      if (!name || !type) { showToast('error', 'Incident Name and Type are required.'); return; }
+
+      const sev = document.getElementById('f-sev').value || predictSev(type, document.getElementById('f-ip').value);
+      const ip = document.getElementById('f-ip').value;
+      const score = calcScore(type, sev, ip);
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const newInc = { id: 'INC-00' + (INCIDENTS.length + 1), name, type, sev, sta: 'New', score, analyst: 'Auto-Assigned', date: '21 May ' + now };
+      INCIDENTS.unshift(newInc);
+      renderTable();
+
+      if (sev === 'Critical') {
+        ALERTS.unshift({ name, type, score, ana: 'Auto-Assigned', time: 'just now' });
+        renderAlerts();
+        document.getElementById('cnt-critical').textContent = parseInt(document.getElementById('cnt-critical').textContent) + 1;
+      }
+      document.getElementById('cnt-open').textContent = parseInt(document.getElementById('cnt-open').textContent) + 1;
+
+      closeModal();
+      showToast('success', `✓ Incident "${name}" created — AI Score: ${score}/100`);
+    }
+
+    // ── Toast ─────────────────────────────────────────────────────────────────
+
+    function showToast(type, msg) {
+      const wrap = document.getElementById('toast-wrap');
+      const t = document.createElement('div');
+      t.className = `toast ${type}`;
+      t.innerHTML = `<span class="toast-icon">${type === 'success' ? '✅' : '⛔'}</span> ${msg}`;
+      wrap.appendChild(t);
+      setTimeout(() => t.remove(), 4000);
+    }
+
+    // ── Init ──────────────────────────────────────────────────────────────────
+
+    renderTable();
+    renderAlerts();
+
+    // Close modal on backdrop click
+    document.getElementById('modal').addEventListener('click', e => {
+      if (e.target.id === 'modal') closeModal();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!-- threatAnalytics.html -->
+<template>
+  <div class="analytics-container">
+    <div class="analytics-header">
+      <h3 class="analytics-title">📊 Threat Analytics</h3>
+      <lightning-combobox label="" value={selectedChart} options={chartOptions} onchange={handleChartChange}
+        class="chart-picker"></lightning-combobox>
+    </div>
+
+    <template if:true={isLoading}>
+      <div class="chart-loading">
+        <lightning-spinner size="small" alternative-text="Loading chart"></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <!-- Severity Distribution -->
+      <template if:true={showSeverityChart}>
+        <div class="chart-section">
+          <div class="chart-legend">
+            <template for:each={severityData} for:item="item">
+              <div key={item.label} class="legend-item">
+                <span class={item.dotClass}></span>
+                <span class="legend-label">{item.label}</span>
+                <span class="legend-value">{item.value}</span>
+              </div>
+            </template>
+          </div>
+          <div class="bar-chart">
+            <template for:each={severityData} for:item="item">
+              <div key={item.label} class="bar-row">
+                <span class="bar-label">{item.label}</span>
+                <div class="bar-track">
+                  <div class={item.barClass} style={item.barStyle}></div>
+                </div>
+                <span class="bar-count">{item.value}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <!-- Incident Type Distribution -->
+      <template if:true={showTypeChart}>
+        <div class="chart-section">
+          <div class="bar-chart">
+            <template for:each={typeData} for:item="item">
+              <div key={item.label} class="bar-row">
+                <span class="bar-label">{item.label}</span>
+                <div class="bar-track">
+                  <div class="bar-fill bar-blue" style={item.barStyle}></div>
+                </div>
+                <span class="bar-count">{item.value}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <!-- Monthly Trends -->
+      <template if:true={showTrendChart}>
+        <div class="chart-section">
+          <div class="trend-chart">
+            <template for:each={trendData} for:item="item">
+              <div key={item.label} class="trend-bar-col">
+                <span class="trend-count">{item.value}</span>
+                <div class="trend-bar" style={item.barStyle}></div>
+                <span class="trend-label">{item.label}</span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <!-- Analyst Performance -->
+      <template if:true={showAnalystChart}>
+        <div class="chart-section">
+          <table class="analyst-table">
+            <thead>
+              <tr>
+                <th>Analyst</th>
+                <th>Assigned</th>
+                <th>Avg Res (hrs)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={analystData} for:item="a">
+                <tr key={a.analystName}>
+                  <td>{a.analystName}</td>
+                  <td class="number-cell">{a.totalAssigned}</td>
+                  <td class="number-cell">{a.avgResolutionTime}</td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+    </template>
+
+    <template if:true={error}>
+      <div class="error-txt">⛔ {error}</div>
+    </template>
+  </div>
+</template>

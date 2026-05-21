@@ -1,0 +1,174 @@
+﻿{
+  "status": 1,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-05-21T05:01:52.000Z",
+    "createdBy": "005g5000006Jj62",
+    "createdByName": "Sakshi kumari",
+    "createdDate": "2026-05-21T05:01:46.000Z",
+    "details": {
+      "componentFailures": [
+        {
+          "changed": false,
+          "columnNumber": 29,
+          "componentType": "CustomApplication",
+          "created": false,
+          "createdDate": "2026-05-21T05:01:48.000Z",
+          "deleted": false,
+          "fileName": "applications/Cyber_Threat_SOC.app",
+          "fullName": "Cyber_Threat_SOC",
+          "lineNumber": 14,
+          "problem": "Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}shouldOverrideLogo invalid at this location in type AppBrand",
+          "problemType": "Error",
+          "success": false
+        },
+        {
+          "changed": false,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-05-21T05:01:52.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/SOC_Admin.permissionset",
+          "fullName": "SOC_Admin",
+          "problem": "In field: application - no CustomApplication named Cyber_Threat_SOC found",
+          "problemType": "Error",
+          "success": false
+        },
+        {
+          "changed": false,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-05-21T05:01:52.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/Security_Analyst.permissionset",
+          "fullName": "Security_Analyst",
+          "problem": "In field: application - no CustomApplication named Cyber_Threat_SOC found",
+          "problemType": "Error",
+          "success": false
+        }
+      ],
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "CustomTab",
+          "created": true,
+          "createdDate": "2026-05-21T05:01:52.000Z",
+          "deleted": false,
+          "fileName": "tabs/Incident__c.tab",
+          "fullName": "Incident__c",
+          "id": "01rg500000GGsGGAA1",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomTab",
+          "created": true,
+          "createdDate": "2026-05-21T05:01:52.000Z",
+          "deleted": false,
+          "fileName": "tabs/SOC_Dashboard.tab",
+          "fullName": "SOC_Dashboard",
+          "id": "01rg500000GGsGHAA1",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomTab",
+          "created": true,
+          "createdDate": "2026-05-21T05:01:52.000Z",
+          "deleted": false,
+          "fileName": "tabs/Threat_Log__c.tab",
+          "fullName": "Threat_Log__c",
+          "id": "01rg500000GGsGIAA1",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-05-21T05:01:52.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      }
+    },
+    "done": true,
+    "id": "0Afg5000008YMuNCAW",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-05-21T05:01:52.000Z",
+    "numberComponentErrors": 3,
+    "numberComponentsDeployed": 3,
+    "numberComponentsTotal": 6,
+    "numberFiles": "10",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-05-21T05:01:47.000Z",
+    "status": "Failed",
+    "success": false,
+    "zipSize": 3594,
+    "files": [
+      {
+        "fullName": "Cyber_Threat_SOC",
+        "type": "CustomApplication",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\applications\\Cyber_Threat_SOC.app-meta.xml",
+        "lineNumber": 14,
+        "columnNumber": 29,
+        "error": "Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}shouldOverrideLogo invalid at this location in type AppBrand (14:29)"
+      },
+      {
+        "fullName": "Incident__c",
+        "type": "CustomTab",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\tabs\\Incident__c.tab-meta.xml"
+      },
+      {
+        "fullName": "SOC_Dashboard",
+        "type": "CustomTab",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\tabs\\SOC_Dashboard.tab-meta.xml"
+      },
+      {
+        "fullName": "Threat_Log__c",
+        "type": "CustomTab",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\tabs\\Threat_Log__c.tab-meta.xml"
+      },
+      {
+        "fullName": "SOC_Admin",
+        "type": "PermissionSet",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\permissionsets\\SOC_Admin.permissionset-meta.xml",
+        "error": "In field: application - no CustomApplication named Cyber_Threat_SOC found"
+      },
+      {
+        "fullName": "Security_Analyst",
+        "type": "PermissionSet",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\permissionsets\\Security_Analyst.permissionset-meta.xml",
+        "error": "In field: application - no CustomApplication named Cyber_Threat_SOC found"
+      }
+    ],
+    "zipFileCount": 7,
+    "deployUrl": "https://orgfarm-04b627d976-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afg5000008YMuNCAW%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

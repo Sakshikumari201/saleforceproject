@@ -1,0 +1,34 @@
+﻿FILE=namedCredentials/IBMQRadar.namedCredential
+PROBLEM=Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}name invalid at this location in type NamedCredential
+---
+FILE=namedCredentials/Splunk.namedCredential
+PROBLEM=Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}name invalid at this location in type NamedCredential
+---
+FILE=namedCredentials/VirusTotal.namedCredential
+PROBLEM=Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}name invalid at this location in type NamedCredential
+---
+FILE=flows/Incident_Auto_Assignment.flow
+PROBLEM=Required field is missing: assignmentItems
+---
+FILE=classes/APIIntegrationService.cls
+PROBLEM=Expecting ';' but was: 'limit'
+---
+FILE=classes/APIIntegrationService.cls
+PROBLEM=Unexpected token 'limit'.
+---
+FILE=classes/APIIntegrationService.cls
+PROBLEM=Expression cannot be a statement.
+---
+FILE=classes/APIIntegrationServiceTest.cls
+PROBLEM=Dependent class is invalid and needs recompilation:
+ Class APIIntegrationService : Expecting ';' but was: 'limit'
+---
+FILE=permissionsets/SOC_Admin.permissionset
+PROBLEM=Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet
+---
+FILE=permissionsets/Security_Analyst.permissionset
+PROBLEM=Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet
+---
+FILE=lwc/incidentDashboard/incidentDashboard.js
+PROBLEM=The 'title' property doesn't exist on the component.
+---

@@ -1,0 +1,86 @@
+<!-- createIncident.html -->
+<template>
+  <div class="modal-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-icon">🛡</span>
+        <h2 class="modal-title">Create New Incident</h2>
+        <button class="modal-close" onclick={handleClose}>✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Row 1 -->
+        <div class="form-row">
+          <lightning-input label="Incident Name" value={incidentName} onchange={handleInputChange}
+            data-field="incidentName" required class="form-field"></lightning-input>
+          <lightning-combobox label="Incident Type" value={incidentType} options={incidentTypeOptions}
+            onchange={handleInputChange} data-field="incidentType" required class="form-field"></lightning-combobox>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="form-row">
+          <lightning-combobox label="Severity" value={severity} options={severityOptions} onchange={handleInputChange}
+            data-field="severity" required class="form-field"></lightning-combobox>
+          <lightning-input label="Source IP" value={sourceIp} onchange={handleInputChange} data-field="sourceIp"
+            placeholder="e.g. 192.168.1.100" class="form-field"></lightning-input>
+        </div>
+
+        <!-- AI Predict Button -->
+        <div class="ai-section">
+          <button class="ai-btn" onclick={handleAiPredict} disabled={isAnalyzing}>
+            <span if:false={isAnalyzing}>🤖 AI Predict Severity</span>
+            <span if:true={isAnalyzing}>⏳ Analyzing...</span>
+          </button>
+
+          <template if:true={aiResult}>
+            <div class="ai-result">
+              <div class="ai-result-header">AI Threat Analysis Result</div>
+              <div class="ai-grid">
+                <div class="ai-item">
+                  <span class="ai-label">Threat Score</span>
+                  <span class="ai-value score">{aiResult.threatScore} / 100</span>
+                </div>
+                <div class="ai-item">
+                  <span class="ai-label">Predicted Severity</span>
+                  <span class={severityBadgeClass}>{aiResult.predictedSeverity}</span>
+                </div>
+                <div class="ai-item ai-full">
+                  <span class="ai-label">Category</span>
+                  <span class="ai-value">{aiResult.category}</span>
+                </div>
+                <div class="ai-item ai-full">
+                  <span class="ai-label">Recommendation</span>
+                  <span class="ai-value recommendation">{aiResult.recommendation}</span>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <!-- Description -->
+        <lightning-textarea label="Description" value={description} onchange={handleInputChange}
+          data-field="description" max-length="32768"
+          placeholder="Describe the incident in detail..."></lightning-textarea>
+
+        <!-- Analyst -->
+        <div class="form-row">
+          <lightning-combobox label="Assign Analyst" value={assignedAnalystId} options={analystOptions}
+            onchange={handleInputChange} data-field="assignedAnalystId" class="form-field"></lightning-combobox>
+        </div>
+
+        <!-- Error -->
+        <template if:true={error}>
+          <div class="form-error">⛔ {error}</div>
+        </template>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick={handleClose}>Cancel</button>
+        <button class="btn-create" onclick={handleCreate} disabled={isSaving}>
+          <span if:false={isSaving}>Create Incident</span>
+          <span if:true={isSaving}>Saving...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</template>

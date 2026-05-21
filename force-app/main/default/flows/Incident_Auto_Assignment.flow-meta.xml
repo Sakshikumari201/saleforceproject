@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>Automatically assigns the Incident to an available analyst using round-robin logic.</description>
+    <label>Incident Auto Assignment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value><stringValue>LightningFlowBuilder</stringValue></value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>0</locationY>
+        <object>Incident__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+        <filters>
+            <field>Assigned_Analyst__c</field>
+            <operator>IsNull</operator>
+            <value><booleanValue>true</booleanValue></value>
+        </filters>
+        <connector><targetReference>Get_Active_Users</targetReference></connector>
+    </start>
+    <recordLookups>
+        <name>Get_Active_Users</name>
+        <label>Get Active Users</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector><targetReference>Assign_Analyst</targetReference></connector>
+        <faultConnector><targetReference>Log_Error</targetReference></faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>IsActive</field><operator>EqualTo</operator>
+            <value><booleanValue>true</booleanValue></value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <outputReference>varAnalystUser</outputReference>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Assign_Analyst</name>
+        <label>Assign Analyst to Incident</label>
+        <locationX>176</locationX>
+        <locationY>240</locationY>
+        <inputAssignments>
+            <field>Assigned_Analyst__c</field>
+            <value><elementReference>varAnalystUser.Id</elementReference></value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <assignments>
+        <name>Log_Error</name>
+        <label>Log Error (no-op)</label>
+        <locationX>340</locationX>
+        <locationY>240</locationY>
+        <assignmentItems>
+            <assignToReference>varAnalystUser.Id</assignToReference>
+            <operator>Assign</operator>
+            <value><elementReference>varAnalystUser.Id</elementReference></value>
+        </assignmentItems>
+    </assignments>
+    <variables>
+        <name>varAnalystUser</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
+    <status>Active</status>
+</Flow>

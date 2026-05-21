@@ -1,0 +1,48 @@
+<!-- notificationPanel.html -->
+<template>
+  <div class="notif-container">
+    <div class="notif-header">
+      <h3 class="notif-title">🔔 Live Alerts</h3>
+      <span class={badgeClass}>{alertCount}</span>
+    </div>
+
+    <template if:true={isLoading}>
+      <div class="notif-loading">
+        <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasAlerts}>
+        <ul class="alert-list">
+          <template for:each={criticalAlerts} for:item="inc">
+            <li key={inc.Id} class="alert-item">
+              <div class="alert-dot"></div>
+              <div class="alert-body">
+                <div class="alert-name">{inc.Name}</div>
+                <div class="alert-meta">
+                  <span class="alert-type">{inc.Incident_Type__c}</span>
+                  <span class="alert-divider">|</span>
+                  <span class="alert-score">⚡ {inc.Threat_Score__c}</span>
+                </div>
+                <div class="alert-analyst">👤 {inc.analystName}</div>
+              </div>
+              <div class="alert-time">{inc.formattedDate}</div>
+            </li>
+          </template>
+        </ul>
+      </template>
+
+      <template if:false={hasAlerts}>
+        <div class="no-alerts">
+          <span>🛡 No active critical incidents</span>
+        </div>
+      </template>
+    </template>
+
+    <div class="refresh-bar">
+      <span class="refresh-label">Auto-refresh every 30s</span>
+      <button class="refresh-btn" onclick={manualRefresh}>↺ Refresh</button>
+    </div>
+  </div>
+</template>

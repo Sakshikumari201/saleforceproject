@@ -1,0 +1,78 @@
+<!-- incidentDashboard.html -->
+<template>
+    <div class="soc-dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="header-left">
+                <lightning-icon icon-name="utility:shield" size="large" class="header-icon"></lightning-icon>
+                <div>
+                    <h1 class="header-title">Cyber Threat SOC</h1>
+                    <p class="header-subtitle">AI-Based Incident Management &amp; Threat Detection</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="live-badge">⬤ LIVE</span>
+                <lightning-button label="+ New Incident" variant="brand" onclick={openCreateModal}></lightning-button>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" if:true={summary}>
+            <div class="kpi-card kpi-open">
+                <div class="kpi-icon">🔓</div>
+                <div class="kpi-value">{summary.openIncidents}</div>
+                <div class="kpi-label">Open Incidents</div>
+            </div>
+            <div class="kpi-card kpi-critical">
+                <div class="kpi-icon">🚨</div>
+                <div class="kpi-value">{summary.criticalIncidents}</div>
+                <div class="kpi-label">Critical</div>
+            </div>
+            <div class="kpi-card kpi-escalated">
+                <div class="kpi-icon">⚠</div>
+                <div class="kpi-value">{summary.escalatedIncidents}</div>
+                <div class="kpi-label">Escalated</div>
+            </div>
+            <div class="kpi-card kpi-resolved">
+                <div class="kpi-icon">✅</div>
+                <div class="kpi-value">{summary.resolvedIncidents}</div>
+                <div class="kpi-label">Resolved</div>
+            </div>
+            <div class="kpi-card kpi-avgtime">
+                <div class="kpi-icon">⏱</div>
+                <div class="kpi-value">{summary.avgResolutionHours}h</div>
+                <div class="kpi-label">Avg. Resolution</div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Incident List -->
+            <div class="grid-item grid-list">
+                <c-incident-list></c-incident-list>
+            </div>
+            <!-- Right Panel -->
+            <div class="grid-item grid-right">
+                <c-notification-panel></c-notification-panel>
+                <c-threat-analytics></c-threat-analytics>
+            </div>
+        </div>
+
+        <!-- Create Incident Modal -->
+        <template if:true={showCreateModal}>
+            <c-create-incident onclose={closeCreateModal} onincidentcreated={handleIncidentCreated}></c-create-incident>
+        </template>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading dashboard..." size="large"></lightning-spinner>
+        </template>
+
+        <!-- Error -->
+        <template if:true={error}>
+            <div class="error-panel">
+                <p>⛔ Error loading dashboard: {error}</p>
+            </div>
+        </template>
+    </div>
+</template>

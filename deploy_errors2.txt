@@ -1,0 +1,3 @@
+﻿namedCredentials/Splunk.namedCredential | A username is required for the specified authentication protocol.
+permissionsets/SOC_Admin.permissionset | Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet
+permissionsets/Security_Analyst.permissionset | Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet

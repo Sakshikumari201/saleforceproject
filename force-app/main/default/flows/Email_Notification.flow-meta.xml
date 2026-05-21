@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>Sends an email notification to the assigned analyst when an Incident status changes.</description>
+    <label>Email Notification on Status Change</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>0</locationY>
+        <object>Incident__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+        <filters>
+            <field>Assigned_Analyst__c</field>
+            <operator>IsNull</operator>
+            <value><booleanValue>false</booleanValue></value>
+        </filters>
+        <connector><targetReference>Check_Status_Changed</targetReference></connector>
+    </start>
+    <decisions>
+        <name>Check_Status_Changed</name>
+        <label>Status Changed?</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <defaultConnectorLabel>Not Changed</defaultConnectorLabel>
+        <rules>
+            <name>Status_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue><elementReference>$Record__Prior.Status__c</elementReference></rightValue>
+            </conditions>
+            <connector><targetReference>Send_Status_Email</targetReference></connector>
+            <label>Yes – Status Changed</label>
+        </rules>
+    </decisions>
+    <actionCalls>
+        <name>Send_Status_Email</name>
+        <label>Send Status Change Email</label>
+        <locationX>176</locationX>
+        <locationY>240</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value><elementReference>$Record.Assigned_Analyst__r.Email</elementReference></value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value><stringValue>[SOC] Incident Status Updated</stringValue></value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value><stringValue>An incident assigned to you has been updated. Please review the latest status in the SOC platform.</stringValue></value>
+        </inputParameters>
+    </actionCalls>
+    <status>Active</status>
+</Flow>

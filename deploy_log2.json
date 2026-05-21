@@ -1,0 +1,1050 @@
+﻿{
+  "status": 1,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-05-21T04:43:49.000Z",
+    "createdBy": "005g5000006Jj62",
+    "createdByName": "Sakshi kumari",
+    "createdDate": "2026-05-21T04:43:30.000Z",
+    "details": {
+      "componentFailures": [
+        {
+          "changed": false,
+          "componentType": "NamedCredential",
+          "created": false,
+          "createdDate": "2026-05-21T04:43:31.000Z",
+          "deleted": false,
+          "fileName": "namedCredentials/Splunk.namedCredential",
+          "fullName": "Splunk",
+          "problem": "A username is required for the specified authentication protocol.",
+          "problemType": "Error",
+          "success": false
+        },
+        {
+          "changed": false,
+          "columnNumber": 24,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-05-21T04:43:44.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/SOC_Admin.permissionset",
+          "fullName": "SOC_Admin",
+          "lineNumber": 6,
+          "problem": "Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet",
+          "problemType": "Error",
+          "success": false
+        },
+        {
+          "changed": false,
+          "columnNumber": 24,
+          "componentType": "PermissionSet",
+          "created": false,
+          "createdDate": "2026-05-21T04:43:44.000Z",
+          "deleted": false,
+          "fileName": "permissionsets/Security_Analyst.permissionset",
+          "fullName": "Security_Analyst",
+          "lineNumber": 6,
+          "problem": "Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet",
+          "problemType": "Error",
+          "success": false
+        }
+      ],
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Incident__c",
+          "id": "00Ng500000HoR85EAF",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Assigned_Analyst__c",
+          "id": "00Ng500000HoR86EAF",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Description__c",
+          "id": "00Ng500000HoR87EAF",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Escalation_Reason__c",
+          "id": "00Ng500000HoR88EAF",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Incident_Date__c",
+          "id": "00Ng500000HoR89EAF",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Incident_Type__c",
+          "id": "00Ng500000HoR8AEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Resolution_Time__c",
+          "id": "00Ng500000HoR8BEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Severity__c",
+          "id": "00Ng500000HoR8CEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Source_IP__c",
+          "id": "00Ng500000HoR8DEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Status__c",
+          "id": "00Ng500000HoR8EEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Threat_Score__c",
+          "id": "00Ng500000HoR8FEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Destination_IP__c",
+          "id": "00Ng500000HoR8GEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Detection_Time__c",
+          "id": "00Ng500000HoR8HEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Is_Confirmed_Threat__c",
+          "id": "00Ng500000HoR8IEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Raw_Log_Data__c",
+          "id": "00Ng500000HoR8JEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Source_IP__c",
+          "id": "00Ng500000HoR8KEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Threat_Level__c",
+          "id": "00Ng500000HoR8LEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Threat_Name__c",
+          "id": "00Ng500000HoR8MEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.Threat_Type__c",
+          "id": "00Ng500000HoR8NEAV",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomField",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:38.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c.VirusTotal_Score__c",
+          "id": "00Ng500000HoR8OEAV",
+          "success": true
+        },
+        {
+          "changed": false,
+          "columnNumber": 18,
+          "componentType": "Flow",
+          "created": false,
+          "createdDate": "2026-05-21T04:43:42.000Z",
+          "deleted": false,
+          "fileName": "flows/Incident_Auto_Assignment.flow",
+          "fullName": "Incident_Auto_Assignment",
+          "lineNumber": 56,
+          "problem": "Log_Error (Assignment) - Values assigned to ΓÇ£varAnalystUser.IdΓÇ¥ arenΓÇÖt saved to the database. To update the record that launches the flow, assign values to $Record fields.",
+          "problemType": "Info",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/APIIntegrationService.cls",
+          "fullName": "APIIntegrationService",
+          "id": "01pg5000007QFNZAA4",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/APIIntegrationServiceTest.cls",
+          "fullName": "APIIntegrationServiceTest",
+          "id": "01pg5000007QFNaAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/DashboardController.cls",
+          "fullName": "DashboardController",
+          "id": "01pg5000007QFNbAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/DashboardControllerTest.cls",
+          "fullName": "DashboardControllerTest",
+          "id": "01pg5000007QFNcAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/IncidentController.cls",
+          "fullName": "IncidentController",
+          "id": "01pg5000007QFNdAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/IncidentControllerTest.cls",
+          "fullName": "IncidentControllerTest",
+          "id": "01pg5000007QFNeAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/IncidentTriggerHandler.cls",
+          "fullName": "IncidentTriggerHandler",
+          "id": "01pg5000007QFNfAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/IncidentTriggerHandlerTest.cls",
+          "fullName": "IncidentTriggerHandlerTest",
+          "id": "01pg5000007QFNgAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/NotificationService.cls",
+          "fullName": "NotificationService",
+          "id": "01pg5000007QFNhAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/NotificationServiceTest.cls",
+          "fullName": "NotificationServiceTest",
+          "id": "01pg5000007QFNiAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/ThreatAnalysisService.cls",
+          "fullName": "ThreatAnalysisService",
+          "id": "01pg5000007QFNjAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:43.000Z",
+          "deleted": false,
+          "fileName": "classes/ThreatAnalysisServiceTest.cls",
+          "fullName": "ThreatAnalysisServiceTest",
+          "id": "01pg5000007QFNkAAO",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexTrigger",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:44.000Z",
+          "deleted": false,
+          "fileName": "triggers/IncidentTrigger.trigger",
+          "fullName": "IncidentTrigger",
+          "id": "01qg5000000sLqfAAE",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "lwc/createIncident",
+          "fullName": "createIncident",
+          "id": "0Rbg5000001YWhdCAG",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "lwc/incidentDashboard",
+          "fullName": "incidentDashboard",
+          "id": "0Rbg5000001YWheCAG",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "lwc/incidentList",
+          "fullName": "incidentList",
+          "id": "0Rbg5000001YWhfCAG",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "lwc/notificationPanel",
+          "fullName": "notificationPanel",
+          "id": "0Rbg5000001YWhgCAG",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "LightningComponentBundle",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "lwc/threatAnalytics",
+          "fullName": "threatAnalytics",
+          "id": "0Rbg5000001YWhhCAG",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "NamedCredential",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "namedCredentials/IBMQRadar.namedCredential",
+          "fullName": "IBMQRadar",
+          "id": "0XAg5000000G4vhGAC",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "NamedCredential",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "namedCredentials/VirusTotal.namedCredential",
+          "fullName": "VirusTotal",
+          "id": "0XAg5000000G4viGAC",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomObject",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c",
+          "id": "01Ig5000002OjxJEAS",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "CustomObject",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "objects/Threat_Log__c.object",
+          "fullName": "Threat_Log__c",
+          "id": "01Ig5000002OjxKEAS",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ValidationRule",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Positive_Resolution_Time",
+          "id": "03dg5000001WvsDAAS",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ValidationRule",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "objects/Incident__c.object",
+          "fullName": "Incident__c.Require_Severity_On_Close",
+          "id": "03dg5000001WvsEAAS",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "Flow",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "flows/Critical_Alert_Notification.flow",
+          "fullName": "Critical_Alert_Notification",
+          "id": "301g500000NnFS8AAN",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "Flow",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "flows/Email_Notification.flow",
+          "fullName": "Email_Notification",
+          "id": "301g500000NnFS9AAN",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "Flow",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "flows/Incident_Auto_Assignment.flow",
+          "fullName": "Incident_Auto_Assignment",
+          "id": "301g500000NnFS6AAN",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "Flow",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "flows/SLA_Escalation.flow",
+          "fullName": "SLA_Escalation",
+          "id": "301g500000NnFS7AAN",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "RemoteSiteSetting",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "remoteSiteSettings/Splunk_Remote.remoteSite",
+          "fullName": "Splunk_Remote",
+          "id": "0rpg5000001bRrtAAE",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "RemoteSiteSetting",
+          "created": true,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "remoteSiteSettings/VirusTotal_Remote.remoteSite",
+          "fullName": "VirusTotal_Remote",
+          "id": "0rpg5000001bRruAAE",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-05-21T04:43:49.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      }
+    },
+    "done": true,
+    "id": "0Afg5000008YKrqCAG",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-05-21T04:43:49.000Z",
+    "numberComponentErrors": 3,
+    "numberComponentsDeployed": 50,
+    "numberComponentsTotal": 53,
+    "numberFiles": "73",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-05-21T04:43:30.000Z",
+    "status": "Failed",
+    "success": false,
+    "zipSize": 51475,
+    "files": [
+      {
+        "fullName": "APIIntegrationService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\APIIntegrationService.cls"
+      },
+      {
+        "fullName": "APIIntegrationService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\APIIntegrationService.cls-meta.xml"
+      },
+      {
+        "fullName": "APIIntegrationServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\APIIntegrationServiceTest.cls"
+      },
+      {
+        "fullName": "APIIntegrationServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\APIIntegrationServiceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "DashboardController",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\DashboardController.cls"
+      },
+      {
+        "fullName": "DashboardController",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\DashboardController.cls-meta.xml"
+      },
+      {
+        "fullName": "DashboardControllerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\DashboardControllerTest.cls"
+      },
+      {
+        "fullName": "DashboardControllerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\DashboardControllerTest.cls-meta.xml"
+      },
+      {
+        "fullName": "IncidentController",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentController.cls"
+      },
+      {
+        "fullName": "IncidentController",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentController.cls-meta.xml"
+      },
+      {
+        "fullName": "IncidentControllerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentControllerTest.cls"
+      },
+      {
+        "fullName": "IncidentControllerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentControllerTest.cls-meta.xml"
+      },
+      {
+        "fullName": "IncidentTriggerHandler",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentTriggerHandler.cls"
+      },
+      {
+        "fullName": "IncidentTriggerHandler",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentTriggerHandler.cls-meta.xml"
+      },
+      {
+        "fullName": "IncidentTriggerHandlerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentTriggerHandlerTest.cls"
+      },
+      {
+        "fullName": "IncidentTriggerHandlerTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\IncidentTriggerHandlerTest.cls-meta.xml"
+      },
+      {
+        "fullName": "NotificationService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\NotificationService.cls"
+      },
+      {
+        "fullName": "NotificationService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\NotificationService.cls-meta.xml"
+      },
+      {
+        "fullName": "NotificationServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\NotificationServiceTest.cls"
+      },
+      {
+        "fullName": "NotificationServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\NotificationServiceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "ThreatAnalysisService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\ThreatAnalysisService.cls"
+      },
+      {
+        "fullName": "ThreatAnalysisService",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\ThreatAnalysisService.cls-meta.xml"
+      },
+      {
+        "fullName": "ThreatAnalysisServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\ThreatAnalysisServiceTest.cls"
+      },
+      {
+        "fullName": "ThreatAnalysisServiceTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\classes\\ThreatAnalysisServiceTest.cls-meta.xml"
+      },
+      {
+        "fullName": "IncidentTrigger",
+        "type": "ApexTrigger",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\triggers\\IncidentTrigger.trigger"
+      },
+      {
+        "fullName": "IncidentTrigger",
+        "type": "ApexTrigger",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\triggers\\IncidentTrigger.trigger-meta.xml"
+      },
+      {
+        "fullName": "Incident__c",
+        "type": "CustomObject",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\objects\\Incident__c\\Incident__c.object-meta.xml"
+      },
+      {
+        "fullName": "Threat_Log__c",
+        "type": "CustomObject",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\objects\\Threat_Log__c\\Threat_Log__c.object-meta.xml"
+      },
+      {
+        "fullName": "Critical_Alert_Notification",
+        "type": "Flow",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\flows\\Critical_Alert_Notification.flow-meta.xml"
+      },
+      {
+        "fullName": "Email_Notification",
+        "type": "Flow",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\flows\\Email_Notification.flow-meta.xml"
+      },
+      {
+        "fullName": "Incident_Auto_Assignment",
+        "type": "Flow",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\flows\\Incident_Auto_Assignment.flow-meta.xml"
+      },
+      {
+        "fullName": "SLA_Escalation",
+        "type": "Flow",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\flows\\SLA_Escalation.flow-meta.xml"
+      },
+      {
+        "fullName": "createIncident",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\createIncident\\createIncident.css"
+      },
+      {
+        "fullName": "createIncident",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\createIncident\\createIncident.html"
+      },
+      {
+        "fullName": "createIncident",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\createIncident\\createIncident.js"
+      },
+      {
+        "fullName": "createIncident",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\createIncident\\createIncident.js-meta.xml"
+      },
+      {
+        "fullName": "incidentDashboard",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentDashboard\\incidentDashboard.css"
+      },
+      {
+        "fullName": "incidentDashboard",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentDashboard\\incidentDashboard.html"
+      },
+      {
+        "fullName": "incidentDashboard",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentDashboard\\incidentDashboard.js"
+      },
+      {
+        "fullName": "incidentDashboard",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentDashboard\\incidentDashboard.js-meta.xml"
+      },
+      {
+        "fullName": "incidentList",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentList\\incidentList.css"
+      },
+      {
+        "fullName": "incidentList",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentList\\incidentList.html"
+      },
+      {
+        "fullName": "incidentList",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentList\\incidentList.js"
+      },
+      {
+        "fullName": "incidentList",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\incidentList\\incidentList.js-meta.xml"
+      },
+      {
+        "fullName": "notificationPanel",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\notificationPanel\\notificationPanel.css"
+      },
+      {
+        "fullName": "notificationPanel",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\notificationPanel\\notificationPanel.html"
+      },
+      {
+        "fullName": "notificationPanel",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\notificationPanel\\notificationPanel.js"
+      },
+      {
+        "fullName": "notificationPanel",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\notificationPanel\\notificationPanel.js-meta.xml"
+      },
+      {
+        "fullName": "threatAnalytics",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\threatAnalytics\\threatAnalytics.css"
+      },
+      {
+        "fullName": "threatAnalytics",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\threatAnalytics\\threatAnalytics.html"
+      },
+      {
+        "fullName": "threatAnalytics",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\threatAnalytics\\threatAnalytics.js"
+      },
+      {
+        "fullName": "threatAnalytics",
+        "type": "LightningComponentBundle",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\lwc\\threatAnalytics\\threatAnalytics.js-meta.xml"
+      },
+      {
+        "fullName": "IBMQRadar",
+        "type": "NamedCredential",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\namedCredentials\\IBMQRadar.namedCredential-meta.xml"
+      },
+      {
+        "fullName": "Splunk",
+        "type": "NamedCredential",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\namedCredentials\\Splunk.namedCredential-meta.xml",
+        "error": "A username is required for the specified authentication protocol."
+      },
+      {
+        "fullName": "VirusTotal",
+        "type": "NamedCredential",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\namedCredentials\\VirusTotal.namedCredential-meta.xml"
+      },
+      {
+        "fullName": "SOC_Admin",
+        "type": "PermissionSet",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\permissionsets\\SOC_Admin.permissionset-meta.xml",
+        "lineNumber": 6,
+        "columnNumber": 24,
+        "error": "Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet (6:24)"
+      },
+      {
+        "fullName": "Security_Analyst",
+        "type": "PermissionSet",
+        "state": "Failed",
+        "problemType": "Error",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\permissionsets\\Security_Analyst.permissionset-meta.xml",
+        "lineNumber": 6,
+        "columnNumber": 24,
+        "error": "Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}apexClassAccesses invalid at this location in type PermissionSet (6:24)"
+      },
+      {
+        "fullName": "Splunk_Remote",
+        "type": "RemoteSiteSetting",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\remoteSiteSettings\\Splunk_Remote.remoteSite-meta.xml"
+      },
+      {
+        "fullName": "VirusTotal_Remote",
+        "type": "RemoteSiteSetting",
+        "state": "Created",
+        "filePath": "C:\\Users\\HP\\Desktop\\salesforce\\force-app\\main\\default\\remoteSiteSettings\\VirusTotal_Remote.remoteSite-meta.xml"
+      }
+    ],
+    "zipFileCount": 60,
+    "deployUrl": "https://orgfarm-04b627d976-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0Afg5000008YKrqCAG%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": [
+    "CustomField, Threat_Log__c.Incident__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Assigned_Analyst__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Description__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Escalation_Reason__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Incident_Date__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Incident_Type__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Resolution_Time__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Severity__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Source_IP__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Status__c, returned from org, but not found in the local project",
+    "CustomField, Incident__c.Threat_Score__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Destination_IP__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Detection_Time__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Is_Confirmed_Threat__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Raw_Log_Data__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Source_IP__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Threat_Level__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Threat_Name__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.Threat_Type__c, returned from org, but not found in the local project",
+    "CustomField, Threat_Log__c.VirusTotal_Score__c, returned from org, but not found in the local project",
+    "ValidationRule, Incident__c.Positive_Resolution_Time, returned from org, but not found in the local project",
+    "ValidationRule, Incident__c.Require_Severity_On_Close, returned from org, but not found in the local project"
+  ]
+}

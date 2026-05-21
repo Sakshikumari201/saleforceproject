@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>Fires a platform notification and custom alert when an Incident is set to Critical severity.</description>
+    <label>Critical Alert Notification</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>0</locationY>
+        <object>Incident__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+        <filters>
+            <field>Severity__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>Critical</stringValue></value>
+        </filters>
+        <filterLogic>and</filterLogic>
+        <connector><targetReference>Send_Critical_Alert_Email</targetReference></connector>
+    </start>
+    <actionCalls>
+        <name>Send_Critical_Alert_Email</name>
+        <label>Send Critical Alert Email</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value><elementReference>$Record.Assigned_Analyst__r.Email</elementReference></value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>🚨 [SOC CRITICAL] Incident Requires Immediate Attention</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <stringValue>A Critical severity incident has been detected. Please log in to the SOC platform immediately and take action.</stringValue>
+            </value>
+        </inputParameters>
+    </actionCalls>
+    <status>Active</status>
+</Flow>

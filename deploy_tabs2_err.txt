@@ -1,0 +1,3 @@
+﻿applications/Cyber_Threat_SOC.app | Error parsing file: Element {http://soap.sforce.com/2006/04/metadata}shouldOverrideLogo invalid at this location in type AppBrand
+permissionsets/SOC_Admin.permissionset | In field: application - no CustomApplication named Cyber_Threat_SOC found
+permissionsets/Security_Analyst.permissionset | In field: application - no CustomApplication named Cyber_Threat_SOC found

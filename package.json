@@ -1,0 +1,25 @@
+{
+  "name": "ai-cyber-threat-detection",
+  "version": "1.0.0",
+  "description": "AI-Based Cyber Threat Detection and Incident Management System using Salesforce",
+  "scripts": {
+    "lint": "eslint force-app/main/default/lwc/**/*.js",
+    "test": "sf apex run test --test-level RunLocalTests",
+    "deploy": "sf project deploy start --source-dir force-app",
+    "open": "sf org open"
+  },
+  "keywords": [
+    "salesforce",
+    "lwc",
+    "cybersecurity",
+    "soc",
+    "incident-management"
+  ],
+  "author": "Security Operations Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@salesforce/eslint-config-lwc": "^3.5.0",
+    "@salesforce/cli": "^2.0.0",
+    "eslint": "^8.0.0"
+  }
+}

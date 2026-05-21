@@ -1,0 +1,11 @@
+# List files or folders to ignore when pushing/pulling to/from org
+# Use standard wildcards and the ! operator to exclude files
+
+.hg
+.git
+.gitignore
+.DS_Store
+**/.DS_Store
+node_modules
+**/.eslintrc.json
+**/*.snap

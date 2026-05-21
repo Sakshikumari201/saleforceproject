@@ -1,0 +1,82 @@
+<!-- incidentList.html -->
+<template>
+  <div class="list-container">
+    <div class="list-header">
+      <h2 class="list-title">🗂 Incident List</h2>
+      <div class="list-controls">
+        <lightning-input type="search" placeholder="Search incidents..." value={searchTerm} onchange={handleSearch}
+          class="search-input"></lightning-input>
+        <lightning-combobox label="" value={statusFilter} options={statusOptions} onchange={handleStatusFilter}
+          class="filter-select"></lightning-combobox>
+        <lightning-combobox label="" value={severityFilter} options={severityOptions} onchange={handleSeverityFilter}
+          class="filter-select"></lightning-combobox>
+      </div>
+    </div>
+
+    <template if:true={isLoading}>
+      <div class="loading-row">
+        <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+        <span>Loading incidents...</span>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasIncidents}>
+        <table class="incidents-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Severity</th>
+              <th>Status</th>
+              <th>AI Score</th>
+              <th>Analyst</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={paginatedIncidents} for:item="inc">
+              <tr key={inc.Id} class={inc.rowClass}>
+                <td class="inc-name">{inc.Name}</td>
+                <td>{inc.Incident_Type__c}</td>
+                <td><span class={inc.severityClass}>{inc.Severity__c}</span></td>
+                <td><span class={inc.statusClass}>{inc.Status__c}</span></td>
+                <td class="score-cell">{inc.Threat_Score__c}</td>
+                <td>{inc.analystName}</td>
+                <td>{inc.formattedDate}</td>
+                <td>
+                  <lightning-button-menu alternative-text="Actions" menu-alignment="right" data-id={inc.Id}
+                    onselect={handleAction}>
+                    <lightning-menu-item value="view" label="View Details" data-id={inc.Id}></lightning-menu-item>
+                    <lightning-menu-item value="inprogress" label="Mark In Progress"
+                      data-id={inc.Id}></lightning-menu-item>
+                    <lightning-menu-item value="escalate" label="Escalate" data-id={inc.Id}></lightning-menu-item>
+                    <lightning-menu-item value="resolve" label="Resolve" data-id={inc.Id}></lightning-menu-item>
+                  </lightning-button-menu>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button onclick={prevPage} disabled={isFirstPage} class="page-btn">◀ Prev</button>
+          <span class="page-info">Page {currentPage} of {totalPages} ({totalRecords} records)</span>
+          <button onclick={nextPage} disabled={isLastPage} class="page-btn">Next ▶</button>
+        </div>
+      </template>
+
+      <template if:false={hasIncidents}>
+        <div class="empty-state">
+          <span>🔍 No incidents found matching your filters.</span>
+        </div>
+      </template>
+    </template>
+
+    <template if:true={error}>
+      <div class="error-msg">⛔ {error}</div>
+    </template>
+  </div>
+</template>

@@ -1,0 +1,212 @@
+/* threatAnalytics.css */
+.analytics-container {
+  background: #0d1b2a;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.analytics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  background: linear-gradient(135deg, #0d2137, #0a1929);
+  border-bottom: 1px solid #1e4d78;
+}
+
+.analytics-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #4fc3f7;
+  margin: 0;
+}
+
+.chart-section {
+  padding: 1.25rem;
+}
+
+.chart-loading {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Bar Chart */
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bar-label {
+  width: 100px;
+  font-size: 0.78rem;
+  color: #90a4ae;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.bar-track {
+  flex: 1;
+  background: #0a1929;
+  border-radius: 4px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  min-width: 4px;
+  transition: width 0.4s ease;
+}
+
+.bar-count {
+  width: 30px;
+  text-align: right;
+  font-size: 0.78rem;
+  color: #b0bec5;
+}
+
+.bar-low {
+  background: #66bb6a;
+}
+
+.bar-med {
+  background: #ffa726;
+}
+
+.bar-high {
+  background: #ef5350;
+}
+
+.bar-crit {
+  background: #b71c1c;
+}
+
+.bar-blue {
+  background: linear-gradient(90deg, #1565c0, #42a5f5);
+}
+
+/* Legend */
+.chart-legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: #90a4ae;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-low {
+  background: #66bb6a;
+}
+
+.dot-med {
+  background: #ffa726;
+}
+
+.dot-high {
+  background: #ef5350;
+}
+
+.dot-crit {
+  background: #b71c1c;
+}
+
+.legend-value {
+  color: #e0e6f0;
+  font-weight: 600;
+}
+
+/* Trend chart */
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 140px;
+  padding-bottom: 0.5rem;
+}
+
+.trend-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+}
+
+.trend-bar {
+  width: 80%;
+  background: linear-gradient(180deg, #1976d2, #0d47a1);
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: height 0.4s ease;
+}
+
+.trend-count {
+  font-size: 0.72rem;
+  color: #ffa726;
+  font-weight: 600;
+}
+
+.trend-label {
+  font-size: 0.66rem;
+  color: #78909c;
+  text-align: center;
+}
+
+/* Analyst table */
+.analyst-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.analyst-table th {
+  color: #78909c;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid #1e3a5f;
+}
+
+.analyst-table td {
+  padding: 0.4rem 0.5rem;
+  color: #b0bec5;
+  border-bottom: 1px solid #0f2336;
+}
+
+.number-cell {
+  text-align: right;
+  color: #4fc3f7;
+  font-weight: 600;
+}
+
+.error-txt {
+  color: #ef5350;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+}

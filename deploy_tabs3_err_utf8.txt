@@ -1,0 +1,3 @@
+﻿applications/Cyber_Threat_SOC.app | In field: utilityBar - no FlexiPage named Cyber_Threat_SOC_UtilityBar found
+permissionsets/SOC_Admin.permissionset | In field: application - no CustomApplication named Cyber_Threat_SOC found
+permissionsets/Security_Analyst.permissionset | In field: application - no CustomApplication named Cyber_Threat_SOC found

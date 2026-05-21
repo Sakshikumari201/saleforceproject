@@ -1,0 +1,166 @@
+/* notificationPanel.css */
+.notif-container {
+  background: #0d1b2a;
+  border: 1px solid #1e3a5f;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: linear-gradient(135deg, #1a0000, #2d0000);
+  border-bottom: 1px solid #4a0000;
+}
+
+.notif-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ef5350;
+  margin: 0;
+}
+
+.alert-badge {
+  background: #37474f;
+  color: #90a4ae;
+  border-radius: 12px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.alert-badge-active {
+  background: #b71c1c;
+  color: #ffcdd2;
+}
+
+.alert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #0f2336;
+  transition: background 0.15s;
+}
+
+.alert-item:hover {
+  background: #0f1f30;
+}
+
+.alert-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef5350;
+  flex-shrink: 0;
+  margin-top: 4px;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 83, 80, .5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(239, 83, 80, 0);
+  }
+}
+
+.alert-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #e0e6f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alert-meta {
+  font-size: 0.75rem;
+  color: #78909c;
+  margin-top: 0.15rem;
+}
+
+.alert-type {
+  color: #90a4ae;
+}
+
+.alert-divider {
+  margin: 0 0.35rem;
+}
+
+.alert-score {
+  color: #ffa726;
+  font-weight: 600;
+}
+
+.alert-analyst {
+  font-size: 0.73rem;
+  color: #546e7a;
+  margin-top: 0.1rem;
+}
+
+.alert-time {
+  font-size: 0.7rem;
+  color: #546e7a;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.no-alerts {
+  padding: 1.5rem;
+  text-align: center;
+  color: #546e7a;
+  font-size: 0.88rem;
+}
+
+.notif-loading {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.refresh-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.25rem;
+  background: #0a1929;
+  border-top: 1px solid #1e3a5f;
+}
+
+.refresh-label {
+  font-size: 0.7rem;
+  color: #546e7a;
+}
+
+.refresh-btn {
+  background: none;
+  border: 1px solid #1e4d78;
+  color: #4fc3f7;
+  border-radius: 6px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.refresh-btn:hover {
+  background: #1e4d78;
+}

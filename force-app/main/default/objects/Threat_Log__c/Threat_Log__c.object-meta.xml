@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Threat Log</label>
+    <pluralLabel>Threat Logs</pluralLabel>
+    <nameField>
+        <label>Threat Log Name</label>
+        <type>AutoNumber</type>
+        <displayFormat>TL-{0000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <description>Stores detailed threat intelligence data linked to a parent Incident.</description>
+    <fields>
+        <fullName>Threat_Name__c</fullName>
+        <label>Threat Name</label>
+        <type>Text</type>
+        <length>255</length>
+        <required>true</required>
+    </fields>
+    <fields>
+        <fullName>Threat_Type__c</fullName>
+        <label>Threat Type</label>
+        <type>Picklist</type>
+        <required>true</required>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Malware</fullName><label>Malware</label><default>false</default></value>
+                <value><fullName>Virus</fullName><label>Virus</label><default>false</default></value>
+                <value><fullName>Trojan</fullName><label>Trojan</label><default>false</default></value>
+                <value><fullName>Spyware</fullName><label>Spyware</label><default>false</default></value>
+                <value><fullName>Ransomware</fullName><label>Ransomware</label><default>false</default></value>
+                <value><fullName>Phishing</fullName><label>Phishing</label><default>false</default></value>
+                <value><fullName>DDoS</fullName><label>DDoS</label><default>false</default></value>
+                <value><fullName>SQL Injection</fullName><label>SQL Injection</label><default>false</default></value>
+                <value><fullName>XSS</fullName><label>XSS</label><default>false</default></value>
+                <value><fullName>Zero-Day</fullName><label>Zero-Day</label><default>false</default></value>
+                <value><fullName>Other</fullName><label>Other</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Source_IP__c</fullName>
+        <label>Source IP</label>
+        <type>Text</type>
+        <length>45</length>
+    </fields>
+    <fields>
+        <fullName>Destination_IP__c</fullName>
+        <label>Destination IP</label>
+        <type>Text</type>
+        <length>45</length>
+    </fields>
+    <fields>
+        <fullName>Threat_Level__c</fullName>
+        <label>Threat Level</label>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Low</fullName><label>Low</label><default>false</default></value>
+                <value><fullName>Medium</fullName><label>Medium</label><default>false</default></value>
+                <value><fullName>High</fullName><label>High</label><default>false</default></value>
+                <value><fullName>Critical</fullName><label>Critical</label><default>false</default></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Incident__c</fullName>
+        <label>Incident</label>
+        <type>MasterDetail</type>
+        <referenceTo>Incident__c</referenceTo>
+        <relationshipName>Threat_Logs</relationshipName>
+        <relationshipLabel>Threat Logs</relationshipLabel>
+        <relationshipOrder>0</relationshipOrder>
+    </fields>
+    <fields>
+        <fullName>Detection_Time__c</fullName>
+        <label>Detection Time</label>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Raw_Log_Data__c</fullName>
+        <label>Raw Log Data</label>
+        <type>LongTextArea</type>
+        <length>32768</length>
+        <visibleLines>5</visibleLines>
+    </fields>
+    <fields>
+        <fullName>VirusTotal_Score__c</fullName>
+        <label>VirusTotal Score</label>
+        <type>Number</type>
+        <precision>5</precision>
+        <scale>0</scale>
+        <description>Score returned from VirusTotal API (0-72 engines flagged).</description>
+    </fields>
+    <fields>
+        <fullName>Is_Confirmed_Threat__c</fullName>
+        <label>Confirmed Threat</label>
+        <type>Checkbox</type>
+        <defaultValue>false</defaultValue>
+    </fields>
+</CustomObject>

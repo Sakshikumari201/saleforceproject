@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>Monitors In Progress incidents and escalates them if unresolved after 4 hours.</description>
+    <label>SLA Escalation Flow</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>0</locationY>
+        <object>Incident__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value><stringValue>In Progress</stringValue></value>
+        </filters>
+        <connector><targetReference>Check_SLA_Breach</targetReference></connector>
+    </start>
+    <decisions>
+        <name>Check_SLA_Breach</name>
+        <label>SLA Breached?</label>
+        <locationX>176</locationX>
+        <locationY>120</locationY>
+        <defaultConnectorLabel>No Breach</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Breached</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Incident_Date__c</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue><elementReference>fourHoursAgo</elementReference></rightValue>
+            </conditions>
+            <connector><targetReference>Escalate_Incident</targetReference></connector>
+            <label>Yes – SLA Breached</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>fourHoursAgo</name>
+        <dataType>DateTime</dataType>
+        <expression>{!$Flow.CurrentDateTime} - (4/24)</expression>
+    </formulas>
+    <recordUpdates>
+        <name>Escalate_Incident</name>
+        <label>Escalate Incident</label>
+        <locationX>176</locationX>
+        <locationY>240</locationY>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value><stringValue>Escalated</stringValue></value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Escalation_Reason__c</field>
+            <value><stringValue>Automatically escalated: SLA breach (4-hour limit exceeded).</stringValue></value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <status>Active</status>
+</Flow>
